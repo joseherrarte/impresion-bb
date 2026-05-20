@@ -11,7 +11,7 @@ body {
 }
 
 .container {
-  max-width: 500px;
+  max-width: 400px;
   margin: auto;
 }
 
@@ -27,14 +27,32 @@ button {
   width: 48%;
 }
 
-#print-area {
-  display: none;
+/* 🔥 DISEÑO DE ETIQUETA */
+.etiqueta {
+  width: 300px;
+  height: 200px;
+  border: 2px solid black;
+  padding: 15px;
+  text-align: center;
+  font-size: 18px;
+  page-break-after: always;
 }
 
-.etiqueta {
-  border: 1px solid black;
-  margin: 10px;
-  padding: 10px;
+/* 🔥 SOLO PARA IMPRESIÓN */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #print-area, #print-area * {
+    visibility: visible;
+  }
+
+  #print-area {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
 }
 </style>
 
@@ -51,9 +69,9 @@ button {
 
   <select id="estiba">
     <option value="">Seleccione Estiba</option>
-    <option>A</option>
-    <option>B</option>
-    <option>C</option>
+    <option>Estiba 1</option>
+    <option>Estiba 2</option>
+    <option>Estiba 3</option>
   </select>
 
   <input type="number" id="bigbags" placeholder="Número de Big Bags">
@@ -64,7 +82,6 @@ button {
   </div>
 </div>
 
-<!-- Área de impresión -->
 <div id="print-area"></div>
 
 <script>
@@ -76,7 +93,7 @@ setInterval(() => {
 }, 1000);
 
 
-// ✅ LIMPIAR FORMULARIO
+// ✅ LIMPIAR
 function limpiar() {
   document.getElementById("wr").value = "";
   document.getElementById("estiba").value = "";
@@ -99,31 +116,24 @@ function imprimir() {
   let printArea = document.getElementById("print-area");
   printArea.innerHTML = "";
 
-  // 🔥 GENERAR ETIQUETAS
+  // 🔥 GENERAR ETIQUETAS UNA POR PÁGINA
   for (let i = 1; i <= cantidad; i++) {
+
     let etiqueta = document.createElement("div");
     etiqueta.className = "etiqueta";
 
     etiqueta.innerHTML = `
-      <h3>BIG BAG #${i}</h3>
-      <p><b>WR:</b> ${wr}</p>
-      <p><b>Estiba:</b> ${estiba}</p>
-      <p><b>Fecha:</b> ${new Date().toLocaleString()}</p>
+      <h2>BIG BAG #${i}</h2>
+      <p><strong>WR:</strong> ${wr}</p>
+      <p><strong>Estiba:</strong> ${estiba}</p>
+      <p><strong>Fecha:</strong> ${new Date().toLocaleString()}</p>
     `;
 
     printArea.appendChild(etiqueta);
   }
 
-  // ✅ ABRIR IMPRESIÓN
-  let contenido = printArea.innerHTML;
-  let ventana = window.open('', '', 'height=600,width=800');
-
-  ventana.document.write('<html><head><title>Imprimir</title></head><body>');
-  ventana.document.write(contenido);
-  ventana.document.write('</body></html>');
-
-  ventana.document.close();
-  ventana.print();
+  // ✅ IMPRIMIR DIRECTO
+  window.print();
 }
 
 </script>
