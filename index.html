@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>IMPRESIÓN DE BB</title>
+
+<style>
+body {
+  font-family: Arial;
+  padding: 20px;
+}
+
+.container {
+  max-width: 500px;
+  margin: auto;
+}
+
+input, select {
+  width: 100%;
+  margin: 10px 0;
+  padding: 10px;
+}
+
+button {
+  padding: 10px;
+  margin: 5px;
+  width: 48%;
+}
+
+#print-area {
+  display: none;
+}
+
+.etiqueta {
+  border: 1px solid black;
+  margin: 10px;
+  padding: 10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+  <h2>IMPRESIÓN DE BB</h2>
+
+  <p id="fecha-hora"></p>
+
+  <input type="text" id="wr" placeholder="Número de WR">
+
+  <select id="estiba">
+    <option value="">Seleccione Estiba</option>
+    <option>A</option>
+    <option>B</option>
+    <option>C</option>
+  </select>
+
+  <input type="number" id="bigbags" placeholder="Número de Big Bags">
+
+  <div>
+    <button onclick="imprimir()">Imprimir</button>
+    <button onclick="limpiar()">Limpiar</button>
+  </div>
+</div>
+
+<!-- Área de impresión -->
+<div id="print-area"></div>
+
+<script>
+
+// ✅ FECHA Y HORA
+setInterval(() => {
+  const ahora = new Date();
+  document.getElementById("fecha-hora").innerText = ahora.toLocaleString();
+}, 1000);
+
+
+// ✅ LIMPIAR FORMULARIO
+function limpiar() {
+  document.getElementById("wr").value = "";
+  document.getElementById("estiba").value = "";
+  document.getElementById("bigbags").value = "";
+}
+
+
+// ✅ IMPRIMIR
+function imprimir() {
+
+  let wr = document.getElementById("wr").value;
+  let estiba = document.getElementById("estiba").value;
+  let cantidad = parseInt(document.getElementById("bigbags").value);
+
+  if (!wr || !estiba || !cantidad) {
+    alert("Completa todos los campos");
+    return;
+  }
+
+  let printArea = document.getElementById("print-area");
+  printArea.innerHTML = "";
+
+  // 🔥 GENERAR ETIQUETAS
+  for (let i = 1; i <= cantidad; i++) {
+    let etiqueta = document.createElement("div");
+    etiqueta.className = "etiqueta";
+
+    etiqueta.innerHTML = `
+      <h3>BIG BAG #${i}</h3>
+      <p><b>WR:</b> ${wr}</p>
+      <p><b>Estiba:</b> ${estiba}</p>
+      <p><b>Fecha:</b> ${new Date().toLocaleString()}</p>
+    `;
+
+    printArea.appendChild(etiqueta);
+  }
+
+  // ✅ ABRIR IMPRESIÓN
+  let contenido = printArea.innerHTML;
+  let ventana = window.open('', '', 'height=600,width=800');
+
+  ventana.document.write('<html><head><title>Imprimir</title></head><body>');
+  ventana.document.write(contenido);
+  ventana.document.write('</body></html>');
+
+  ventana.document.close();
+  ventana.print();
+}
+
+</script>
+
+</body>
+</html>
+``
