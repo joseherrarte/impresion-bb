@@ -122,12 +122,13 @@ function imprimir() {
     let etiqueta = document.createElement("div");
     etiqueta.className = "etiqueta";
 
-    etiqueta.innerHTML = `
-      <h2>BIG BAG #${i}</h2>
-      <p><strong>WR:</strong> ${wr}</p>
-      <p><strong>Estiba:</strong> ${estiba}</p>
-      <p><strong>Fecha:</strong> ${new Date().toLocaleString()}</p>
-    `;
+etiqueta.innerHTML = `
+  <h2>BIG BAG #${i}</h2>
+  <p><strong>Total BB:</strong> ${cantidad}</p>
+  <p><strong>WR:</strong> ${wr}</p>
+  <p><strong>Estiba:</strong> ${estiba}</p>
+  <p><strong>Fecha:</strong> ${new Date().toLocaleString()}</p>
+`;
 
     printArea.appendChild(etiqueta);
   }
